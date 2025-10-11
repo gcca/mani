@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mani"
+version = "0.1.0"
+description = "Mani tools"
+requires-python = ">=3.13"
+dependencies = [
+  "Django==5.2.4",
+  "djangorestframework==3.16.0",
+  "whitenoise==6.9.0",
+  "xai-sdk==1.0.0",
+  "httpx==0.28.1",
+  "cdotenv==0.1.6",
+  "pydantic==2.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+    "black>=24.8.0",
+    "flake8>=7.1.1",
+    "isort>=5.13.2",
+    "pre-commit>=3.8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mani_expenses*", "mani_hooks*"]
